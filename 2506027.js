@@ -19,8 +19,9 @@ function startScanner() {
         { facingMode: "environment" },
         {},
         function (text) {
-            const place = JSON.parse(text);
-            showMarkerAt(place.top, place.left);
+            const item = JSON.parse(text);
+            showMarkerAt(item.top, item.left);
+            displayInventory(item);
             toggleScanner();
         }
     ).catch(function (err) {
@@ -35,4 +36,17 @@ function stopScanner() {
 function showMarkerAt(top, left) {
     marker.style.top = top;
     marker.style.left = left;
+}
+
+function displayInventory(item) {
+    /*  or another way: 
+        const inventory = document.getElementById("inventory");
+        inventory.innerHTML */
+    const name = document.getElementById("name"); 
+    const stock = document.getElementById("stock");
+    const price = document.getElementById("price");
+
+    name.textContent = "Name: " + item.name;
+    stock.textContent = "In stock: " + (item.inStock ? "yes" : "no");
+    price.textContent = "Price: " + item.price + " €";
 }
